@@ -1,0 +1,22 @@
+name: CI Pipeline
+
+on:
+    push:
+        branches: [ main ]
+          
+jobs:
+    build:
+        runs-on: ubuntu-latest
+
+        steps:
+          - name: Checkout_Code
+            uses: actions/checkout@v5
+            
+          - name: Setup_python
+            uses: actions/setup-python@v6
+            with:
+              python-version: "3.13"
+
+          - name: Run tests
+            run: python test.py
+          
